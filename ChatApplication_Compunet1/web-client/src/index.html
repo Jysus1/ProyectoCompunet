@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Chat en Tiempo Real</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar izquierdo: Lista de chats -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Chats</h2>
+        <button id="create-group-btn" class="btn-icon" title="Crear grupo">+</button>
+      </div>
+      
+      <div class="user-info">
+        <div id="current-user-info" class="user-info-item">
+          <span>No conectado</span>
+        </div>
+      </div>
+      
+      <div id="chat-list" class="chat-list">
+        <div class="chat-item">Cargando chats...</div>
+      </div>
+    </aside>
+    
+    <!-- Área principal: Conversación -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <div id="chat-title" class="chat-title">
+          <h3>Selecciona un chat</h3>
+        </div>
+      </div>
+      
+      <div id="messages-container" class="messages-container">
+        <div class="welcome-message">
+          <p>Bienvenido al chat en tiempo real</p>
+          <p>Selecciona un chat o crea un grupo para comenzar</p>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <input 
+          type="text" 
+          id="message-input" 
+          placeholder="Escribe un mensaje..." 
+          disabled
+        />
+        <button id="record-btn" class="btn-icon" title="Grabar audio">🎤</button>
+        <button id="send-btn" class="btn-primary" disabled>Enviar</button>
+      </div>
+    </main>
+    
+    <!-- Panel derecho: Detalles (opcional) -->
+    <aside class="details-panel">
+      <div class="details-header">
+        <h3>Detalles</h3>
+      </div>
+      <div id="chat-details" class="details-content">
+        <p>Selecciona un chat para ver los detalles</p>
+      </div>
+    </aside>
+  </div>
+  
+  <!-- Modal para crear grupo -->
+  <div id="group-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Crear Grupo</h2>
+      <input 
+        type="text" 
+        id="group-name-input" 
+        placeholder="Nombre del grupo" 
+      />
+      <input 
+        type="text" 
+        id="group-members-input" 
+        placeholder="Miembros (separados por comas)" 
+      />
+      <button id="confirm-create-group" class="btn-primary">Crear</button>
+    </div>
+  </div>
+  
+  <!-- Modal para login -->
+  <div id="login-modal" class="modal active">
+    <div class="modal-content">
+      <h2>Iniciar Sesión</h2>
+      <input 
+        type="text" 
+        id="username-input" 
+        placeholder="Nombre de usuario" 
+      />
+      <button id="login-btn" class="btn-primary">Entrar</button>
+    </div>
+  </div>
+</body>
+</html>
+

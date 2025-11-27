@@ -1,0 +1,71 @@
+plugins {
+    id 'java'
+    id 'com.zeroc.gradle.ice-builder.slice' version '1.5.0'
+}
+
+group = 'org.icesi'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven {
+        url 'https://repo.zeroc.com/nexus/content/repositories/releases'
+    }
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    implementation 'org.postgresql:postgresql:42.7.3'
+    
+    // ZeroC Ice
+    implementation 'com.zeroc:ice:3.7.10'
+    implementation 'com.zeroc:icegrid:3.7.10'
+    implementation 'com.zeroc:glacier2:3.7.10'
+}
+
+// Configuración de Ice Slice
+slice {
+    java {
+        srcDir = file('slice')
+        include = ['**/*.ice']
+        outputDir = file('src/main/java')
+    }
+}
+
+// Configuración de compilación Java
+java {
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java', 'src/main/java-generated']
+        }
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+// Tarea para ejecutar el servidor Ice
+task runIceServer(type: JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor Ice de chat'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.icesi.server.IceChatServer'
+    standardInput = System.in
+}
+
+// Tarea para ejecutar el servidor TCP antiguo
+task runTcpServer(type: JavaExec) {
+    group = 'application'
+    description = 'Ejecuta el servidor TCP de chat (legacy)'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.icesi.ChatApplication'
+    args = ['server']
+    standardInput = System.in
+}
